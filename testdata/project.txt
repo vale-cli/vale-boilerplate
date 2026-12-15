@@ -1,0 +1,23 @@
+AGENTS.md:3:1:Prompts.Imperative:Give the instruction, not the advice: 'You should'.
+CHANGELOG.md:3:4:Changelog.VersionLink:Bracket the version so it can link to its diff: '1.0.0' should be '[1.0.0]'.
+CHANGELOG.md:3:12:Changelog.DateFormat:Write the release date as YYYY-MM-DD, not '12/01/2026'.
+COMMIT_EDITMSG:1:1:Commits.Imperative:Write the subject as a command: 'Add', not 'Added'.
+COMMIT_EDITMSG:1:1:Conventional.Type:Start with a type, then a colon: 'fix: ...', 'feat(scope)!: ...'. 'Added' is not one.
+CONTRIBUTING.md:1:1:Contributing.CodeOfConduct:No link to a code of conduct. Link to the one the project follows.
+CONTRIBUTING.md:1:1:Contributing.FirstStep:Nothing here tells a newcomer where to start. Point to good first issues, or name a first step.
+CONTRIBUTING.md:1:1:Contributing.PullRequest:Nothing here says how to submit a change. Describe how to open a pull request and how it's reviewed.
+CONTRIBUTING.md:1:1:Contributing.Setup:Nothing here says how to set up the project. Add the steps to get the code and its dependencies.
+CONTRIBUTING.md:1:1:Contributing.Tests:Nothing here says how to run the tests. Give the command.
+README.md:1:1:Readme.Contributing:No Contributing section. Say where to ask questions and whether pull requests are welcome.
+README.md:1:1:Readme.Install:No Install section. Add one that shows how to install the project in a code block.
+README.md:1:1:Readme.License:No License section. Name the license and who holds it.
+README.md:1:1:Readme.Usage:No Usage section. Add one that shows the project in use in a code block.
+README.md:3:13:Vale.Spelling:Did you really mean 'smal'?
+README.md:3:36:Vale.Repetition:'the' is repeated!
+README.md:5:1:markdownlint.BlanksAroundListsBelow:Put a blank line after a list.
+README.md:6:1:markdownlint.BlanksAroundListsAbove:Put a blank line before a list.
+README.md:6:1:markdownlint.UlStyle:Use one marker for lists on a page.
+docs/_header.md:1:31:Vale.Spelling:Did you really mean 'mispeled'?
+docs/guide.md:7:1:markdownlint.FencedCodeLanguage:Say what language the code block is in.
+main.go:1:26:Vale.Spelling:Did you really mean 'widgit'?
+main.go:4:4:GoDoc.Sentence:A doc comment is a complete sentence: end it with a period.

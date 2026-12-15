@@ -1,0 +1,1 @@
+Shared **header** text for every page

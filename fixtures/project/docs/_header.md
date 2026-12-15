@@ -1,0 +1,1 @@
+Shared **header** text with a mispeled word

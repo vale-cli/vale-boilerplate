@@ -1,52 +1,78 @@
-# vale-boilerplate
+# Baseline
 
-This repository showcases the basic components of Vale's configuration: a `StylesPath` (`/styles`), a configuration file (`/.vale.ini`), and markup content (this file).
+A modern Vale configuration for a software repository, in one package:
 
-Try it out by running `vale README.md` from your command line.
+| Files | Checked for |
+| --- | --- |
+| Markdown, MDX, AsciiDoc, reStructuredText, Org, LaTeX, Typst, text | Spelling, word choice and repeated words (Vale, with the [TechTerms](https://github.com/jdkato/techterms) dictionary), and the format's structure ([Markup](https://github.com/vale-cli/Markup)) |
+| `README.md`, `CONTRIBUTING.md` | What a front page and a contributing guide owe a reader ([OpenSource](https://github.com/jdkato/opensource)) |
+| `CHANGELOG.md` | The Keep a Changelog format ([Changelog](https://github.com/jdkato/changelog)) |
+| `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `SKILL.md`, `.github/copilot-instructions.md` | Instructions an agent can follow ([Prompts](https://github.com/jdkato/prompts)) |
+| Go, Java, Kotlin, C, C++, C#, JavaScript, TypeScript, Python, Ruby, Rust, PHP, Lua | The prose in comments, and Go doc, Javadoc and KDoc conventions ([Comments](https://github.com/jdkato/comments)) |
+| Commit messages | Conventional Commits ([Commits](https://github.com/jdkato/commits)) |
 
-## Markup
+Each package is pinned, so a Baseline release always installs the same rules.
 
-Vale is capable of "understanding" markup, allowing it to intelligently lint prose without generating hundreds of markup-related false positives.
+## Install
 
-For example, consider the following [`write-good`](https://github.com/btford/write-good) style violations:
+```ini
+StylesPath = .github/styles
 
-> This sentence is extremely good.
-
-When using the `write-good` style, this sentence will generate a warning by default (`'extremely' is a weasel word!`). However, if we format `extremely` as inline code, we will no longer receive a warning:
-
-> This sentence is `extremely` good.
-
-You can also use inline comments to control Vale's behavior:
-
-<!-- vale off -->
-
-This also works for code blocks and you can even write rules that only activate in certain sections of markup (e.g., headings or block quotes). See the [documentation](https://docs.errata.ai/vale/scoping) for more information.
-
-<!-- vale on -->
-
-This is is another sentence with an error.
-
-## Configuration
-
-Vale's configuration file (`.vale.ini`) needs to define a `StylesPath` directory that contains any styles that you'd like to use:
-
-```text
-.
-├── .vale.ini
-├── LICENSE
-├── README.md
-└── styles
-    └── write-good
-        ├── Cliches.yml
-        ├── E-Prime.yml
-        ├── Illusions.yml
-        ├── Passive.yml
-        ├── README.md
-        ├── So.yml
-        ├── ThereIs.yml
-        ├── TooWordy.yml
-        ├── Weasel.yml
-        └── meta.json
+Packages = https://github.com/vale-cli/vale-boilerplate/releases/download/v0.1.0/Baseline.zip
 ```
 
-See the [documentation](https://vale.sh/docs/topics/config) for more information.
+Then run `vale sync`, and add the StylesPath to `.gitignore`. To lint a
+commit message, read it from stdin under the name Baseline gives it:
+
+```sh
+vale --path=COMMIT_EDITMSG < .git/COMMIT_EDITMSG
+```
+
+## Usage
+
+Lint the repository with `vale .`. Add only what is your own on top.
+
+### Make it yours
+
+Some keys add to Baseline's and some replace them:
+
+- **List keys add.** In a section with the same name as one of Baseline's,
+  `BasedOnStyles` and `Vocab` add to its values: `[*.md]` with
+  `BasedOnStyles = Google` runs Vale, markdownlint, rumdl and Google.
+  `NONE` clears what came before.
+- **Settings replace.** `MinAlertLevel = warning`, or `rumdl.ListItemSpacing = NO`
+  in a section, wins over Baseline.
+- **The last matching section sets the styles.** For any one file, the last
+  section that matches it sets `BasedOnStyles`. A section of your own, such as
+  `[docs/**/*.md]`, replaces Baseline's styles for those files, so list all of
+  them there.
+
+Every `README.md` is held to the front-page rules, which suits a monorepo
+with a README per package. Switch them off where a README is a note:
+
+```ini
+[scripts/**/README.md]
+Readme.Install = NO
+Readme.Usage = NO
+```
+
+### What it leaves off
+
+markdownlint's line-length, inline-HTML and table-padding rules are off. How to
+wrap, whether to write HTML, and how to pad a table are conventions a project
+chooses, not mistakes. Hard tabs are flagged only outside code blocks.
+
+## Contributing
+
+Issues and pull requests are welcome. Run the tests before opening one:
+
+```sh
+./test.sh
+```
+
+`fixtures/project/` is linted and compared to `testdata/project.txt`;
+`fixtures/clean/` must raise nothing. `./test.sh -u` rewrites the golden file.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

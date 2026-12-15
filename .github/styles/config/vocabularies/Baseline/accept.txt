@@ -1,0 +1,7 @@
+(?i)javadoc
+(?i)kdoc
+(?i)lua
+markdownlint
+rumdl
+TechTerms
+Typst
